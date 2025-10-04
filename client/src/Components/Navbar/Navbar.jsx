@@ -128,6 +128,15 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
     setOpenPasswordChange(true);
   };
 
+  const getBrowserTimeZoneInfo = (date) => {
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const offset = date.getTimezoneOffset();
+    const absOffset = Math.abs(offset);
+    const sign = offset <= 0 ? "+" : "-";
+    const hours = String(Math.floor(absOffset / 60)).padStart(2, "0");
+    const minutes = String(absOffset % 60).padStart(2, "0");
+    return `${timeZone}, GMT${sign}${hours}:${minutes}`;
+  };
   return (
     <div className={`${pathname.includes('/client/') || pathname.includes('download') ? 'invisible' : 'visible'}`}>
       <div
@@ -146,6 +155,9 @@ const Navbar = ({ setShowSidebar, showSidebar, open, setOpen }) => {
             <div>
               <p className="text-sky-400 text-xl gap-1 flex items-center">
                 <PiTimerLight className="text-[25px]" /> {date.toLocaleTimeString()}
+                <span className="ml-2 text-gray-500 text-sm">
+                  ({getBrowserTimeZoneInfo(date)})
+                </span>
               </p>
             </div>
           </div>

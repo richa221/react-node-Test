@@ -26,6 +26,7 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
   const [open, setOpen] = useState(false);
   const [openFilters, setOpenFilters] = useState(false);
   const [scroll, setScroll] = useState("paper");
+  const [createType, setCreateType] = useState("employee"); // add this
 
   ///////////////////////////////////////// USE EFFECTS ///////////////////////////////////////////////////
   useEffect(() => {
@@ -45,7 +46,8 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
     setOpenFilters((pre) => !pre);
   };
 
-  const handleCreateopen = (scrollType) => () => {
+  const handleCreateopen = (type, scrollType) => () => {
+    setCreateType(type);
     setOpen(true);
     setScroll(scrollType);
   };
@@ -94,7 +96,7 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
             </Tooltip>
             <div>
               <Tooltip title="Add New Employee" placement="top" arrow>
-                <div onClick={handleCreateopen("body")}>
+                <div onClick={handleCreateopen("employee", "body")}>
                   <button className="bg-primary-red hover:bg-red-400 transition-all text-white w-[44px] h-[44px] flex justify-center items-center rounded-full shadow-xl">
                     <Add />
                   </button>
@@ -120,10 +122,19 @@ const Topbar = ({ view, setView, setIsFiltered, isFiltered }) => {
                 />
               </FormControl>
             </div>
+            <div>
+              <Tooltip title="Add New Client" placement="top" arrow>
+                <div onClick={handleCreateopen("client", "body")}>
+                  <button className="bg-primary-red hover:bg-red-400 transition-all text-white w-[44px] h-[44px] flex justify-center items-center rounded-full shadow-xl">
+                    <Add />
+                  </button>
+                </div>
+              </Tooltip>
+            </div>
           </div>
         )}
       </div>
-      <CreateUser open={open} scroll={scroll} setOpen={setOpen} />
+      <CreateUser open={open} scroll={scroll} setOpen={setOpen} type={createType} />
       <Filter open={openFilters} setOpen={setOpenFilters} setIsFiltered={setIsFiltered} />
     </div>
   );
